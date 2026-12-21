@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四叶草工作实验室_在线使用免费版入口_高效办公协作工具</title>
+<meta name="description" content="四叶草工作实验室入口网站在线使用免费版，提供项目管理、文档协作、任务看板与数据看板，浏览器直接打开即可免费使用，适合团队与个人高效办公。">
+<meta name="keywords" content="四叶草工作实验室,入口网站,在线使用,免费版,工作实验室,在线协作">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.fourleaf-lab.example/">
+<meta property="og:title" content="四叶草工作实验室_在线使用免费版入口_高效办公协作工具">
+<meta property="og:description" content="四叶草工作实验室入口网站在线使用免费版，提供项目管理、文档协作、任务看板与数据看板，浏览器直接打开即可免费使用。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f7a6b;
+  --brand-dark:#12594e;
+  --brand-mid:#2f9b88;
+  --brand-light:#e2f4f0;
+  --accent:#d98324;
+  --accent-light:#fdf1e1;
+  --ink:#1b2a2e;
+  --ink-2:#3a4c52;
+  --muted:#6a7d84;
+  --line:#d8e4e2;
+  --bg:#f5f9f8;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,89,78,.10);
+  --shadow-lg:0 14px 40px rgba(18,89,78,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.9rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink);font-weight:700}
+h2{font-size:clamp(1.35rem,1.1rem + 1vw,2rem)}
+h3{font-size:clamp(1.08rem,.98rem + .4vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip-link:focus{left:.5rem;top:.5rem}
+
+/* ===== Header ===== */
+header.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.05rem;color:var(--brand-dark);letter-spacing:.5px;flex-shrink:0}
+.logo mark{background:var(--brand-light);color:var(--brand-dark);padding:.15rem .5rem;border-radius:8px}
+.logo .leaf{width:26px;height:26px;flex-shrink:0}
+nav.main-nav{margin-left:auto}
+.nav-list{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav-list a{
+  display:block;padding:.5rem .78rem;border-radius:9px;font-size:.93rem;color:var(--ink-2);font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav-list a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--white);border:1px solid var(--line);
+  border-radius:10px;width:44px;height:42px;cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--brand-dark);position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--brand-dark);transition:.25s}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+@media (max-width:900px){
+  .nav-toggle{display:flex}
+  nav.main-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem}
+  nav.main-nav.open{display:block}
+  .nav-list{flex-direction:column;align-items:stretch;gap:.15rem}
+  .nav-list a{padding:.75rem .8rem;font-size:1rem}
+}
+
+/* ===== Hero ===== */
+.hero{
+  background:linear-gradient(160deg,#eaf7f4 0%,#f7fbfa 45%,#eef6f9 100%);
+  padding:clamp(2.4rem,1.4rem + 4vw,4.6rem) 0 clamp(2rem,1.4rem + 2.6vw,3.4rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,155,136,.20),transparent 68%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,1rem + 3vw,3.2rem);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--white);border:1px solid var(--line);color:var(--brand-dark);font-size:.82rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--brand-mid);box-shadow:0 0 0 4px rgba(47,155,136,.18)}
+.hero h1{font-size:clamp(1.7rem,1.15rem + 2.5vw,2.9rem);letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--brand-dark);background:linear-gradient(transparent 62%,rgba(217,131,36,.30) 62%)}
+.hero-lead{font-size:clamp(1rem,.94rem + .35vw,1.15rem);color:var(--ink-2);max-width:44ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.4rem 0 1.1rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;
+  font-family:inherit;font-size:.97rem;font-weight:600;padding:.78rem 1.5rem;border-radius:11px;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;text-align:center;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,122,107,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;color:#fff}
+.btn-ghost{background:var(--white);color:var(--brand-dark);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand-mid);background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.hero-note{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:1.1rem;padding:0;list-style:none;margin:0}
+.hero-note li{display:flex;align-items:center;gap:.35rem}
+.hero-note li::before{content:"✓";color:var(--brand-mid);font-weight:800}
+
+.hero-card{
+  background:#fff;border-radius:20px;padding:1.2rem;box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  transform:rotate(.6deg);
+}
+.hero-card .thumb{border-radius:14px;overflow:hidden;position:relative}
+.hero-card .thumb img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card .badge{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(255,255,255,.94);color:var(--brand-dark);
+  font-size:.76rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;
+}
+.hero-card .meta{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.9rem .3rem .2rem;font-size:.86rem;color:var(--muted)}
+.hero-card .meta strong{color:var(--ink)}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{transform:none}
+}
+
+/* ===== Generic sections ===== */
+section{padding:clamp(2.2rem,1.6rem + 2.4vw,3.8rem) 0}
+.sec-head{max-width:70ch;margin-bottom:1.8rem}
+.sec-head .kicker{color:var(--brand-mid);font-weight:700;font-size:.83rem;letter-spacing:1.6px;text-transform:uppercase;display:block;margin-bottom:.4rem}
+.sec-head p{color:var(--muted);margin:0}
+.alt-bg{background:var(--white)}
+
+/* ===== Feature grid ===== */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.1rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-mid)}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;
+  background:var(--brand-light);color:var(--brand-dark);margin-bottom:.85rem;font-weight:800;
+}
+.card h3{margin-bottom:.4rem;font-size:1.08rem}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .tagline{display:inline-block;margin-top:.8rem;font-size:.78rem;color:var(--accent);background:var(--accent-light);padding:.18rem .6rem;border-radius:999px;font-weight:600}
+
+/* ===== Toolbar / filter ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-box{position:relative;flex:1 1 260px;max-width:380px}
+.search-box input{
+  width:100%;padding:.72rem .95rem .72rem 2.4rem;border-radius:11px;border:1px solid var(--line);
+  font-family:inherit;font-size:.95rem;background:var(--white);color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-mid);outline:none;box-shadow:0 0 0 3px rgba(47,155,136,.18)}
+.search-box .mag{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);font-family:inherit;
+  font-size:.85rem;padding:.42rem .95rem;border-radius:999px;cursor:pointer;transition:.18s;font-weight:500;
+}
+.chip:hover{border-color:var(--brand-mid);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-count{font-size:.85rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* ===== Article cards ===== */
+.article-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem}
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;position:relative;
+}
+.article:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.article.hidden{display:none}
+.article .cover img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.article .body{padding:1.05rem 1.15rem 1rem;display:flex;flex-direction:column;flex:1}
+.article .cat{font-size:.75rem;font-weight:700;color:var(--brand-dark);background:var(--brand-light);align-self:flex-start;padding:.16rem .6rem;border-radius:999px;margin-bottom:.55rem}
+.article h3{font-size:1.05rem;margin-bottom:.4rem}
+.article p{font-size:.9rem;color:var(--ink-2);margin-bottom:.9rem}
+.article .foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:.28rem .72rem;font-family:inherit;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--brand-mid);color:var(--brand-dark);background:var(--brand-light)}
+.icon-btn[data-liked="true"]{background:var(--accent-light);border-color:var(--accent);color:#a85f10;font-weight:700}
+.icon-btn[data-saved="true"]{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+.icon-btn.spacer{margin-left:auto}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.4rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* ===== Steps ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.15rem;position:relative;transition:.2s}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.step::before{
+  counter-increment:step;content:counter(step);position:absolute;top:-14px;left:1.15rem;
+  width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;
+  font-weight:800;font-size:1rem;box-shadow:0 6px 14px rgba(31,122,107,.3);
+}
+.step h3{margin-top:.7rem;font-size:1.03rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* ===== Data / split ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,1rem + 2vw,2.6rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:1.2rem 0}
+.metric{background:var(--brand-light);border-radius:12px;padding:.9rem 1rem;border:1px solid #cfe8e2}
+.metric strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.metric span{font-size:.82rem;color:var(--ink-2)}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+
+/* ===== FAQ ===== */
+.faq-list{display:grid;gap:.7rem;max-width:880px}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;transition:.2s;
+}
+details.faq[open]{border-color:var(--brand-mid);box-shadow:var(--shadow)}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:.85rem 0;font-weight:600;font-size:.98rem;display:flex;gap:.7rem;align-items:center;color:var(--ink);
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+";color:var(--brand-mid);font-weight:800;font-size:1.15rem;line-height:1;flex-shrink:0}
+details.faq[open] summary::before{content:"–"}
+details.faq .faq-body{padding:0 0 1rem 1.6rem;color:var(--ink-2);font-size:.93rem}
+details.faq .faq-body p:last-child{margin-bottom:0}
+
+/* ===== Comments ===== */
+.comment-toggle{margin-top:.7rem;background:none;border:0;color:var(--brand-dark);font-family:inherit;font-size:.86rem;cursor:pointer;padding:.2rem 0;font-weight:600;display:inline-flex;gap:.35rem;align-items:center}
+.comment-toggle:hover{text-decoration:underline}
+.comment-panel{display:none;margin-top:.7rem;border-top:1px dashed var(--line);padding-top:.7rem}
+.comment-panel.open{display:block}
+.comment-item{font-size:.85rem;color:var(--ink-2);padding:.45rem 0;border-bottom:1px dotted var(--line)}
+.comment-item:last-child{border-bottom:0}
+.comment-item b{color:var(--brand-dark);font-weight:600}
+
+/* ===== CTA band ===== */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand-mid));
+  color:#fff;border-radius:20px;padding:clamp(1.8rem,1.2rem + 2.5vw,3rem);
+  display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{color:rgba(255,255,255,.88);margin:0;max-width:56ch}
+.cta-band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.cta-band .btn-ghost:hover{background:#fff;color:var(--brand-dark);border-color:#fff}
+.cta-band .btn-primary{background:var(--accent);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.cta-band .btn-primary:hover{background:#c1741a}
+
+/* ===== Footer ===== */
+footer.site-footer{background:#12292c;color:#c6d6d6;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:1.8rem}
+footer.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site-footer a{color:#c6d6d6}
+footer.site-footer a:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.92rem}
+.footer-about p{font-size:.92rem;color:#a9bfbf;margin-bottom:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#8fa8a8}
+@media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* ===== Toast & Top ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#12292c;color:#fff;
+  padding:.72rem 1.3rem;border-radius:11px;font-size:.9rem;box-shadow:var(--shadow-lg);z-index:300;
+  opacity:0;pointer-events:none;transition:.28s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-dark);font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);z-index:120;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo" aria-label="四叶草工作实验室">
+      <svg class="leaf" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="9" r="6" fill="#2f9b88"/>
+        <circle cx="9" cy="17" r="6" fill="#1f7a6b"/>
+        <circle cx="23" cy="17" r="6" fill="#1f7a6b"/>
+        <circle cx="16" cy="24" r="6" fill="#d98324"/>
+        <circle cx="16" cy="16" r="2.6" fill="#e2f4f0"/>
+      </svg>
+      <mark>四叶草工作实验室</mark>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#features">功能亮点</a></li>
+        <li><a href="#guide">上手指南</a></li>
+        <li><a href="#articles">实验室笔记</a></li>
+        <li><a href="#compare">版本对比</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">免费开通</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>四叶草工作实验室 · 入口网站在线使用免费版</span>
+        <h1 id="heroTitle">四叶草工作实验室入口网站 <em>在线使用免费版</em> 即开即用</h1>
+        <p class="hero-lead">
+          无需下载安装，打开浏览器就能进入四叶草工作实验室。任务看板、在线文档、数据看板、团队日程与自动化流程集中在一个工作台，免费版即可覆盖个人与十人以内团队的日常协作场景。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">立即在线使用免费版</a>
+          <a class="btn btn-ghost" href="#guide">查看上手指南</a>
+        </div>
+        <ul class="hero-note">
+          <li>浏览器直接访问</li>
+          <li>免费版不限时长</li>
+          <li>数据云端同步</li>
+          <li>支持多端登录</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=70" alt="团队成员在四叶草工作实验室在线工作台中讨论项目看板">
+          <span class="badge">免费版在线使用</span>
+        </div>
+        <div class="meta">
+          <span><strong>工作台示例</strong> · 项目看板与文档协作</span>
+          <span>实时同步</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="alt-bg" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Features</span>
+        <h2 id="featTitle">四叶草工作实验室免费版包含哪些能力</h2>
+        <p>四叶草工作实验室围绕“把零散的工作收拢到一个入口”来设计。免费版并不只是试用壳子，它保留了完整的日常协作闭环，让你在线使用时可以直接处理真实项目。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div class="icon">看</div>
+          <h3>多人协同看板</h3>
+          <p>待办、进行中、已完成三列即可起步，也可以自定义泳道与负责人。拖动卡片即可更新状态，所有人的视图实时刷新，晨会不必再逐一询问进度。</p>
+          <span class="tagline">免费版可用</span>
+        </article>
+        <article class="card">
+          <div class="icon">文</div>
+          <h3>在线文档与知识库</h3>
+          <p>会议纪要、方案草稿和流程说明可以放在同一棵目录树里，支持评论与版本回看。文档内容可一键关联到具体任务，避免资料散落在多个聊天窗口。</p>
+          <span class="tagline">支持目录树</span>
+        </article>
+        <article class="card">
+          <div class="icon">数</div>
+          <h3>轻量数据看板</h3>
+          <p>把任务量、完成率和逾期分布以图表形式呈现，不需要配置复杂公式。每周复盘时直接查看趋势，判断哪个环节正在积压。</p>
+          <span class="tagline">实时统计</span>
+        </article>
+        <article class="card">
+          <div class="icon">程</div>
+          <h3>日程与提醒</h3>
+          <p>团队日历汇总各成员的节点安排，临近截止会自动提醒。跨时区协作时，可在任务备注中标注时间基准，减少沟通偏差。</p>
+          <span class="tagline">自动提醒</span>
+        </article>
+        <article class="card">
+          <div class="icon">自</div>
+          <h3>基础自动化规则</h3>
+          <p>当任务被标记为完成时自动通知相关成员，当截止日期临近时自动提升优先级。规则用可视化条件配置，不需要编写脚本。</p>
+          <span class="tagline">可视化配置</span>
+        </article>
+        <article class="card">
+          <div class="icon">权</div>
+          <h3>分级权限与外部协作</h3>
+          <p>可为外部合作者分配只读或限定区域的编辑权限，敏感文档单独设密。所有操作留有记录，团队交接时能快速追溯变更来源。</p>
+          <span class="tagline">权限可控</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide steps -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Quick Start</span>
+        <h2 id="guideTitle">四步完成四叶草工作实验室入口网站在线使用</h2>
+        <p>首次进入工作实验室的流程被刻意压缩到最短。从访问入口到创建第一个项目，通常不超过五分钟，免费版的能力在注册后立即生效。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>打开入口网站</h3>
+          <p>在浏览器地址栏进入四叶草工作实验室入口网站，选择“在线使用免费版”。页面会根据设备自动适配，手机与平板同样可以完成注册。</p>
+        </article>
+        <article class="step">
+          <h3>创建或加入工作空间</h3>
+          <p>注册后系统会引导你新建工作空间，也可以输入邀请码加入已有团队。空间名称与成员列表后续都可以随时调整。</p>
+        </article>
+        <article class="step">
+          <h3>建立第一个项目看板</h3>
+          <p>从模板库中选择需求池、内容排期或活动执行模板，几秒钟生成初始结构。也可以从空白看板开始，按自己的习惯添加字段。</p>
+        </article>
+        <article class="step">
+          <h3>邀请成员并开启协作</h3>
+          <p>通过链接或邮箱邀请同事，设置各自的权限角色。成员进入后可直接在任务与文档中评论，所有改动实时同步到每个人的界面。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:2.4rem">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" alt="团队在会议室查看四叶草工作实验室的项目进度与数据看板">
+        <div>
+          <h3>为什么选择浏览器在线使用</h3>
+          <p>很多团队并不缺工具，缺的是一个不打断工作节奏的入口。四叶草工作实验室把访问方式收敛到浏览器，意味着换电脑、临时借用设备或从家里继续处理工作时，不需要重新安装与登录授权，打开即回到上次的位置。</p>
+          <p>免费版在在线使用场景下保留了完整的核心模块：看板、文档、日历与基础数据看板。对于刚成立的小组、自由职业者或需要一个统一出口的项目型团队，这些能力足以覆盖从立项到交付的主要环节。</p>
+          <div class="metric-row">
+            <div class="metric"><strong>5 分钟</strong><span>平均完成首个项目搭建</span></div>
+            <div class="metric"><strong>10 人</strong><span>免费版空间成员上限</span></div>
+            <div class="metric"><strong>不限时</strong><span>免费版持续可用</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles with search & filter -->
+  <section id="articles" class="alt-bg" aria-labelledby="artTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Lab Notes</span>
+        <h2 id="artTitle">实验室笔记：关于入口网站在线使用的实践记录</h2>
+        <p>这里收录团队在四叶草工作实验室中沉淀的使用经验、配置技巧与场景解析。可以用关键词搜索，或按标签筛选感兴趣的内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="mag" aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索笔记标题或关键词，例如：看板、权限、模板" aria-label="搜索实验室笔记">
+        </div>
+        <div class="chips" role="group" aria-label="按标签筛选">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="入门" aria-pressed="false">入门</button>
+          <button class="chip" type="button" data-filter="协作" aria-pressed="false">协作</button>
+          <button class="chip" type="button" data-filter="权限" aria-pressed="false">权限</button>
+          <button class="chip" type="button" data-filter="自动化" aria-pressed="false">自动化</button>
+        </div>
+        <span class="result-count" id="resultCount" aria-live="polite">共 6 篇</span>
+      </div>
+
+      <div class="article-list" id="articleList">
+
+        <article class="article" data-tags="入门 协作">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=800&q=70" alt="在四叶草工作实验室免费版中创建第一个项目看板的界面示意">
+          </div>
+          <div class="body">
+            <span class="cat">入门</span>
+            <h3>免费版起步：把零散任务收进同一个入口</h3>
+            <p>新团队最容易犯的错，是把任务分散在聊天、表格和便签里。本文演示如何用免费版在一个下午内完成项目结构搭建，让“入口网站”真正成为每天的第一个打开的页面。</p>
+            <div class="foot">
+              <button class="icon-btn like-btn" data-liked="false" data-count="128" type="button">♥ <span>128</span></button>
+              <button class="icon-btn save-btn" data-saved="false" type="button">☆ 收藏</button>
+              <button class="icon-btn spacer copy-btn" type="button" data-title="免费版起步：把零散任务收进同一个入口">复制链接</button>
+            </div>
+            <button class="comment-toggle" type="button" aria-expanded="false">💬 查看 2 条评论</button>
+            <div class="comment-panel">
+              <div class="comment-item"><b>林工：</b>按这个结构搭完，晨会时间缩短了一半。</div>
+              <div class="comment-item"><b>周周：</b>建议先只建三列，习惯之后再扩展泳道。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="协作">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=70" alt="团队成员在远程协作中查看四叶草工作实验室的在线文档">
+          </div>
+          <div class="body">
+            <span class="cat">协作</span>
+            <h3>远程团队如何用在线文档减少会议</h3>
+            <p>把会议纪要、决策记录与后续行动项写进同一份文档，并关联到对应任务。成员在会前十分钟阅读，会议本身只需处理分歧，大幅压缩无效讨论时间。</p>
+            <div class="foot">
+              <button class="icon-btn like-btn" data-liked="false" data-count="96" type="button">♥ <span>96</span></button>
+              <button class="icon-btn save-btn" data-saved="false" type="button">☆ 收藏</button>
+              <button class="icon-btn spacer copy-btn" type="button" data-title="远程团队如何用在线文档减少会议">复制链接</button>
+            </div>
+            <button class="comment-toggle" type="button" aria-expanded="false">💬 查看 1 条评论</button>
+            <div class="comment-panel">
+              <div class="comment-item"><b>阿澈：</b>关键是行动项必须落到具体负责人，否则文档很快失效。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="权限 协作">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=70" alt="管理员在四叶草工作实验室中配置成员权限与访客访问范围">
+          </div>
+          <div class="body">
+            <span class="cat">权限</span>
+            <h3>外部协作者权限最小化配置指南</h3>
+            <p>与供应商、外包设计或自由撰稿人合作时，如何只开放必要区域。文章给出三种常见场景的权限组合方案，并说明免费版中可用的访客机制。</p>
+            <div class="foot">
+              <button class="icon-btn like-btn" data-liked="false" data-count="74" type="button">♥ <span>74</span></button>
+              <button class="icon-btn save-btn" data-saved="false" type="button">☆ 收藏</button>
+              <button class="icon-btn spacer copy-btn" type="button" data-title="外部协作者权限最小化配置指南">复制链接</button>
+            </div>
+            <button class="comment-toggle" type="button" aria-expanded="false">💬 查看 3 条评论</button>
+            <div class="comment-panel">
+              <div class="comment-item"><b>老徐：</b>外部成员只给单项目编辑权，这个做法很稳。</div>
+              <div class="comment-item"><b>Mia：</b>敏感文档单独加密，交接时省了很多解释成本。</div>
+              <div class="comment-item"><b>陈默：</b>建议每季度复核一次成员列表。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="自动化">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=800&q=70" alt="四叶草工作实验室中的自动化规则配置界面与流程节点">
+          </div>
+          <div class="body">
+            <span class="cat">自动化</span>
+            <h3>三条基础规则，让提醒不再靠人记</h3>
+            <p>截止前提醒、状态变更通知、关键字段空缺预警，这三条规则覆盖了大部分协作中的遗漏场景。文章中给出具体的触发条件与动作设置思路。</p>
+            <div class="foot">
+              <button class="icon-btn like-btn" data-liked="false" data-count="112" type="button">♥ <span>112</span></button>
+              <button class="icon-btn save-btn" data-saved="false" type="button">☆ 收藏</button>
+              <button class="icon-btn spacer copy-btn" type="button" data-title="三条基础规则，让提醒不再靠人记">复制链接</button>
+            </div>
+            <button class="comment-toggle" type="button" aria-expanded="false">💬 查看 1 条评论</button>
+            <div class="comment-panel">
+              <div class="comment-item"><b>小满：</b>状态变更通知帮我们抓到了好几次流程卡点。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="入门 自动化">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="数据看板上展示的四叶草工作实验室任务完成率与逾期趋势">
+          </div>
+          <div class="body">
+            <span class="cat">入门</span>
+            <h3>看懂数据看板：完成率之外还要关注什么</h3>
+            <p>完成率容易让人产生虚假的安全感。结合逾期分布、在制品数量与平均停留时长，才能判断团队真实节奏，并找到流程中的堵点。</p>
+            <div class="foot">
+              <button class="icon-btn like-btn" data-liked="false" data-count="88" type="button">♥ <span>88</span></button>
+              <button class="icon-btn save-btn" data-saved="false" type="button">☆ 收藏</button>
+              <button class="icon-btn spacer copy-btn" type="button" data-title="看懂数据看板：完成率之外还要关注什么">复制链接</button>
+            </div>
+            <button class="comment-toggle" type="button" aria-expanded="false">💬 查看 2 条评论</button>
+            <div class="comment-panel">
+              <div class="comment-item"><b>许安：</b>在制品数量这个指标太实用了。</div>
+              <div class="comment-item"><b>高远：</b>复盘时对比两周趋势，比单看数字更有说服力。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="协作 权限">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=70" alt="项目负责人在四叶草工作实验室入口网站上整理周报与交接材料">
+          </div>
+          <div class="body">
+            <span class="cat">协作</span>
+            <h3>交接周报模板：让接手的人三十秒进入状态</h3>
+            <p>项目交接最怕信息断层。一个结构清晰的周报模板应当包含当前节点、风险项、待决策事项与相关文档链接，全部可以在工作实验室内完成关联。</p>
+            <div class="foot">
+              <button class="icon-btn like-btn" data-liked="false" data-count="63" type="button">♥ <span>63</span></button>
+              <button class="icon-btn save-btn" data-saved="false" type="button">☆ 收藏</button>
+              <button class="icon-btn spacer copy-btn" type="button" data-title="交接周报模板：让接手的人三十秒进入状态">复制链接</button>
+            </div>
+            <button class="comment-toggle" type="button" aria-expanded="false">💬 查看 1 条评论</button>
+            <div class="comment-panel">
+              <div class="comment-item"><b>吴桐：</b>待决策事项单独列出这一点特别关键。</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare versions -->
+  <section id="compare" aria-labelledby="cmpTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Editions</span>
+        <h2 id="cmpTitle">免费版与进阶版本能力对比</h2>
+        <p>四叶草工作实验室的免费版面向个人与小团队长期开放。如果你正在评估是否需要升级，可以先对照下面的能力差异，确认当前阶段真正需要的部分。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div class="icon">免</div>
+          <h3>免费版</h3>
+          <p>包含多人协同看板、在线文档与知识库、团队日历、基础数据看板与三条自动化规则。空间成员上限 10 人，单个项目任务数上限 500，历史数据保留 6 个月，支持浏览器在线使用，无需安装客户端。</p>
+          <span class="tagline">适合个人与小团队</span>
+        </article>
+        <article class="card">
+          <div class="icon">进</div>
+          <h3>进阶版</h3>
+          <p>在免费版基础上开放更大成员规模与项目数量，增加自定义字段统计、跨项目视图、批量导入导出以及更细粒度的权限组合，历史数据长期保留，并提供邮件与工作时间内即时响应支持。</p>
+          <span class="tagline">适合成长期团队</span>
+        </article>
+        <article class="card">
+          <div class="icon">企</div>
+          <h3>企业版</h3>
+          <p>提供单点登录、组织架构同步、审计日志导出、数据驻留选择与专属技术支持通道。可配合企业现有身份体系完成统一入口接入，满足更严格的合规与安全要求。</p>
+          <span class="tagline">适合中大型组织</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于四叶草工作实验室入口网站在线使用的常见问题</h2>
+        <p>以下问题来自团队在实际使用过程中反馈最多的疑问，涵盖访问方式、免费版限制、数据安全与迁移方案。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>免费版需要付费才能继续使用吗？</summary>
+          <div class="faq-body">
+            <p>不需要。免费版在注册后立即生效，不设使用时长限制，也不需要绑定支付方式。只要你在入口网站保持正常登录，就可以一直使用看板、文档、日历与基础数据看板等核心功能。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>在线使用会不会受设备或网络条件限制？</summary>
+          <div class="faq-body">
+            <p>四叶草工作实验室采用浏览器端渲染，主流桌面浏览器与移动浏览器均可正常使用。页面会按屏幕宽度自适应，手机端同样可以完成任务更新与文档查阅。建议在网络稳定的环境下进行大文件上传操作。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>免费版的数据保存在哪里，是否安全？</summary>
+          <div class="faq-body">
+            <p>所有数据存储在工作实验室的云端环境中，传输过程使用加密通道，静态数据同样经过加密处理。你可以随时在工作空间设置中导出结构化数据，联系方式与访问记录仅对空间管理员可见。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>如果团队超过 10 人，还能继续用免费版吗？</summary>
+          <div class="faq-body">
+            <p>免费版单个空间的成员上限为 10 人。超过后可以创建多个工作空间分层管理，或者升级到进阶版获得更高的成员容量。已创建的项目与文档在升级或调整空间结构后不会被删除。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>从其他工具迁移到四叶草工作实验室麻烦吗？</summary>
+          <div class="faq-body">
+            <p>常见表格类工具导出的 CSV 文件可以直接导入为任务或成员列表，文档内容也可以批量粘贴到在线文档中。建议先选择一个正在进行的项目做试点，确认结构合适后再整体迁移，减少一次性调整的成本。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="joinTitle">现在就在线使用四叶草工作实验室免费版</h2>
+          <p>打开入口网站，创建你的第一个工作空间。看板、文档与日程会立刻出现在同一个工作台里，团队随时可以邀请成员加入协作。</p>
+        </div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#features">了解免费版功能</a>
+          <a class="btn btn-ghost" href="#guide">查看四步上手</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>四叶草工作实验室</h3>
+        <p>一个以浏览器为入口的在线工作台，帮助个人与小团队把任务、文档、日程和数据放进同一个页面。四叶草工作实验室入口网站提供在线使用免费版，随时开始你的第一个项目。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#features">功能亮点</a></li>
+          <li><a href="#guide">上手指南</a></li>
+          <li><a href="#articles">实验室笔记</a></li>
+          <li><a href="#compare">版本对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持资源</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">免费开通</a></li>
+          <li><a href="#articles">权限配置</a></li>
+          <li><a href="#articles">自动化规则</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用说明</h3>
+        <ul>
+          <li>浏览器直接访问，无需安装</li>
+          <li>免费版不限使用时长</li>
+          <li>数据云端同步，多端可用</li>
+          <li>支持随时导出结构化数据</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 四叶草工作实验室 · 在线使用免费版入口网站</span>
+      <span>本页面内容用于品牌信息展示，功能说明以实际界面为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.fourleaf-lab.example/#website",
+      "name":"四叶草工作实验室",
+      "url":"https://www.fourleaf-lab.example/",
+      "inLanguage":"zh-CN",
+      "description":"四叶草工作实验室入口网站在线使用免费版，提供项目管理、在线文档协作、任务看板与数据看板。",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.fourleaf-lab.example/#articles?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.fourleaf-lab.example/#organization",
+      "name":"四叶草工作实验室",
+      "alternateName":"Four Leaf Work Lab",
+      "url":"https://www.fourleaf-lab.example/",
+      "description":"在线协作工作台品牌，提供入口网站在线使用免费版。",
+      "sameAs":["https://www.fourleaf-lab.example/"]
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.fourleaf-lab.example/#faq",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"免费版需要付费才能继续使用吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"不需要。免费版在注册后立即生效，不设使用时长限制，也不需要绑定支付方式。"}
+        },
+        {
+          "@type":"Question",
+          "name":"在线使用会不会受设备或网络条件限制？",
+          "acceptedAnswer":{"@type":"Answer","text":"采用浏览器端渲染，主流桌面与移动浏览器均可使用，页面按屏幕宽度自适应。"}
+        },
+        {
+          "@type":"Question",
+          "name":"免费版的数据保存在哪里，是否安全？",
+          "acceptedAnswer":{"@type":"Answer","text":"数据存储在工作实验室云端，传输与静态数据均加密处理，管理员可导出结构化数据。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Mobile nav ---------- */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  /* ---------- Search + tag filter ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.article'));
+  var resultCount = document.getElementById('resultCount');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '');
+      var text = (card.textContent || '').toLowerCase();
+      var tagMatch = (currentTag === 'all') || tags.indexOf(currentTag) !== -1;
+      var qMatch = !q || text.indexOf(q) !== -1;
+      var show = tagMatch && qMatch;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    resultCount.textContent = '共 ' + visible + ' 篇';
+    var empty = document.getElementById('emptyState');
+    if(visible === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.id = 'emptyState';
+        empty.className = 'empty-state';
+        empty.textContent = '没有找到匹配的笔记，换个关键词或标签再试试。';
+        document.getElementById('articleList').appendChild(empty);
+      }
+    } else if(empty){
+      empty.parentNode.removeChild(empty);
+    }
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      currentTag = chip.getAttribute('data-filter');
+      chips.forEach(function(c){
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  /* ---------- Like / Save / Copy / Comments ---------- */
+  document.getElementById('articleList').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+
+    if(btn.classList.contains('like-btn')){
+      var liked = btn.getAttribute('data-liked') === 'true';
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var numEl = btn.querySelector('span');
+      if(liked){
+        btn.setAttribute('data-liked','false');
+        numEl.textContent = base;
+        showToast('已取消点赞');
+      } else {
+        btn.setAttribute('data-liked','true');
+        numEl.textContent = base + 1;
+        showToast('感谢点赞，已记录');
+      }
+      return;
+    }
+
+    if(btn.classList.contains('save-btn')){
+      var saved = btn.getAttribute('data-saved') === 'true';
+      if(saved){
+        btn.setAttribute('data-saved','false');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        btn.setAttribute('data-saved','true');
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏到个人书签');
+      }
+      return;
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var title = btn.getAttribute('data-title') || '';
+      var url = location.origin + location.pathname + '#articles';
+      var text = '【四叶草工作实验室】' + title + ' ' + url;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制到剪贴板');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('已准备好分享内容：' + title);
+      }
+      return;
+    }
+
+    if(btn.classList.contains('comment-toggle')){
+      var panel = btn.parentNode.querySelector('.comment-panel');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+      btn.textContent = btn.textContent.replace(expanded ? '收起评论' : '查看', expanded ? '查看' : '收起评论');
+      return;
+    }
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Active nav highlight ---------- */
+  var sections = ['features','guide','articles','compare','faq','join']
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-list a'));
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
